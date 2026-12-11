@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>12</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RootNamespace>SolverUno</RootNamespace>
+    <AssemblyName>SolverUno</AssemblyName>
+
+    <PackageId>SolverUno</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>solver.uno</Authors>
+    <Company>solver.uno</Company>
+    <Product>solver.uno .NET SDK</Product>
+    <Copyright>Copyright (c) 2026 solver.uno</Copyright>
+    <Description>Official .NET SDK for the solver.uno captcha solving API.</Description>
+    <PackageTags>captcha;captcha-solver;recaptcha;hcaptcha;turnstile;sdk;solveruno</PackageTags>
+    <PackageProjectUrl>https://solver.uno</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/SolverUno/solveruno-dotnet</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <InternalsVisibleTo Include="SolverUno.Tests" />
+  </ItemGroup>
+
+</Project>
