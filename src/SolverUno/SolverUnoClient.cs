@@ -39,7 +39,8 @@ public sealed class SolverUnoClient : IDisposable
 
     /// <summary>Creates a client. Throws <see cref="ConfigurationException"/> for a missing key or bad settings.</summary>
     /// <param name="options">Settings; null uses the defaults and <c>SOLVER_UNO_KEY</c>.</param>
-    /// <param name="httpClient">Optional shared HttpClient (for example from IHttpClientFactory). Not disposed by this client.</param>
+    /// <param name="httpClient">Optional shared HttpClient (for example from IHttpClientFactory). Not disposed by this client.
+    /// Its <see cref="HttpClient.Timeout"/> must be <see cref="System.Threading.Timeout.InfiniteTimeSpan"/> or at least <see cref="SolverUnoOptions.Timeout"/>.</param>
     public SolverUnoClient(SolverUnoOptions? options = null, HttpClient? httpClient = null)
     {
         options ??= new SolverUnoOptions();
@@ -82,6 +83,12 @@ public sealed class SolverUnoClient : IDisposable
         }
         else
         {
+            // A shorter HttpClient.Timeout would cut a long solve before the SDK timeout and misreport it.
+            if (httpClient.Timeout != System.Threading.Timeout.InfiniteTimeSpan && httpClient.Timeout < _timeout)
+            {
+                throw new ConfigurationException("HttpClient.Timeout must be InfiniteTimeSpan or at least the SDK timeout.");
+            }
+
             _http = httpClient;
         }
     }

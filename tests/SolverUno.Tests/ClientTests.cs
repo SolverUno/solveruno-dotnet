@@ -346,6 +346,19 @@ public sealed class ClientTests
             await Assert.ThrowsAsync<ConfigurationException>(() => client.ReportTaskAsync("id", (Verdict)7));
             Assert.Equal(2, server.Requests.Count);
 
+            var withKey = new SolverUnoOptions { ApiKey = Fixtures.Key, BaseUrl = new Uri(server.BaseUrl) };
+            using (var shortTimeout = new HttpClient { Timeout = TimeSpan.FromSeconds(100) })
+            {
+                Assert.Throws<ConfigurationException>(() => new SolverUnoClient(withKey, shortTimeout));
+            }
+
+            using (var infinite = new HttpClient { Timeout = System.Threading.Timeout.InfiniteTimeSpan })
+            using (var longTimeout = new HttpClient { Timeout = TimeSpan.FromSeconds(130) })
+            {
+                using var a = new SolverUnoClient(withKey, infinite);
+                using var b = new SolverUnoClient(withKey, longTimeout);
+            }
+
             var options = new SolverUnoOptions { ApiKey = Fixtures.Key };
             Assert.DoesNotContain(Fixtures.Key, options.ToString());
         }
