@@ -70,6 +70,7 @@ using var client = new SolverUnoClient(new SolverUnoOptions
 
 The client is thread-safe and reuses connections: create one and share it. You can pass your own `HttpClient`
 (for example from `IHttpClientFactory`) as the second constructor argument; the client then leaves its lifetime to you.
+Its `Timeout` must be `Timeout.InfiniteTimeSpan` or at least the SDK timeout (130 s by default), otherwise the constructor throws `ConfigurationException`.
 Every method is async and takes a `CancellationToken` as the last argument.
 
 ### Raw form
@@ -272,7 +273,6 @@ Every method retries transient failures, up to `MaxRetries` (default 3) after th
 - Errors: https://solver.uno/en/docs/errors
 - llms.txt: https://solver.uno/llms.txt
 - llms-full.txt: https://solver.uno/llms-full.txt
-- agents.md: https://solver.uno/agents.md
 - Telegram: https://t.me/solveruno
 - Pricing: https://solver.uno/en/pricing
 
